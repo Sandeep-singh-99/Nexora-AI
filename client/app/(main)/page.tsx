@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/providers/auth-provider";
 import { Navbar } from "@/components/landing/navbar";
 import { Hero } from "@/components/landing/hero";
+import { TechMarquee } from "@/components/landing/tech-marquee";
+import { Stats } from "@/components/landing/stats";
 import { Features } from "@/components/landing/features";
 import { Testimonials } from "@/components/landing/testimonials";
 import { FinalCTA } from "@/components/landing/final-cta";
@@ -50,7 +52,7 @@ function HomeContent() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#05070B] text-slate-400">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin" />
+          <div className="h-8 w-8 rounded-full border-2 border-white border-t-transparent animate-spin" />
           <p className="text-sm font-medium text-slate-400">Redirecting to chat...</p>
         </div>
       </div>
@@ -58,10 +60,12 @@ function HomeContent() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#05070B] text-[#F5F7FA] selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div className="flex flex-col min-h-screen bg-[#05070B] text-[#F5F7FA] selection:bg-white/20 selection:text-white">
       <Navbar onOpenAuth={handleOpenAuth} />
       <main id="main-content" className="flex-1">
         <Hero onOpenAuth={handleOpenAuth} />
+        <TechMarquee />
+        <Stats />
         <Features onOpenAuth={handleOpenAuth} />
         <Testimonials />
         <FinalCTA onOpenAuth={handleOpenAuth} />

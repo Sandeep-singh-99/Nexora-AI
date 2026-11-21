@@ -9,15 +9,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-12 pb-16 border-b border-white/[0.06]">
           {/* Brand Column (Spans 2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" aria-label="Nexora Homepage" className="flex items-center gap-2.5 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-lg">
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-600/30 border border-emerald-500/40">
+            <Link href="/" aria-label="Nexora Homepage" className="flex items-center gap-2.5 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg">
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 border border-white/20">
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="text-emerald-400"
+                  className="text-white"
                   aria-hidden="true"
                 >
                   <path
@@ -29,7 +29,7 @@ export function Footer() {
                   />
                 </svg>
               </div>
-              <span className="text-xl font-bold tracking-tight text-[#F5F7FA]">
+              <span className="text-xl font-bold tracking-tight text-white">
                 Nexora
               </span>
             </Link>
@@ -41,7 +41,7 @@ export function Footer() {
           {/* Links Columns */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="space-y-3.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#F5F7FA]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
                 {col.title}
               </p>
               <ul className="space-y-2 text-sm">
@@ -49,7 +49,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="hover:text-[#F5F7FA] text-slate-400 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-emerald-400 rounded"
+                      className="hover:text-white text-slate-400 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded"
                     >
                       {link.label}
                     </a>

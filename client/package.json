@@ -11,6 +11,7 @@
   "dependencies": {
     "@ai-sdk/react": "^4.0.100",
     "@base-ui/react": "^1.8.0",
+    "@radix-ui/react-icons": "^1.3.2",
     "@tanstack/react-query": "^5.102.8",
     "@xyflow/react": "^12.12.0",
     "ai": "^7.0.97",
