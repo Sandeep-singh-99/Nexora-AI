@@ -39,7 +39,7 @@ export function Hero({ onOpenAuth }: HeroProps) {
   return (
     <section
       aria-label="Hero"
-      className="relative min-h-screen w-full bg-[#05070B] overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="relative min-h-screen w-full bg-[#0A0A0A] overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
     >
       {/* Magic UI Noise Texture Overlay */}
       <NoiseTexture
@@ -49,29 +49,29 @@ export function Hero({ onOpenAuth }: HeroProps) {
         className="z-[1]"
       />
 
-      {/* Magic UI Interactive Particles Background (Pure White & Silver) */}
+      {/* Magic UI Interactive Particles Background (Emerald & Mint) */}
       <div className="absolute inset-0 z-[2] pointer-events-auto">
         <Particles
           quantity={85}
           ease={60}
-          color="#ffffff"
-          size={0.75}
+          color="#10B981"
+          size={0.8}
           staticity={30}
           className="absolute inset-0"
         />
       </div>
 
-      {/* Ambient Monochrome Radial Glows */}
+      {/* Ambient Radial Glows */}
       <div
-        className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[450px] bg-gradient-to-b from-white/10 via-white/5 to-transparent rounded-full blur-[140px] pointer-events-none z-0"
+        className="absolute top-1/6 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[950px] h-[450px] bg-gradient-to-b from-[#10B981]/15 via-[#10B981]/5 to-transparent rounded-full blur-[140px] pointer-events-none z-0"
         aria-hidden="true"
       />
       <div
-        className="absolute top-1/3 -left-48 w-96 h-96 bg-white/5 rounded-full blur-[130px] pointer-events-none z-0"
+        className="absolute top-1/3 -left-48 w-96 h-96 bg-[#10B981]/10 rounded-full blur-[130px] pointer-events-none z-0"
         aria-hidden="true"
       />
       <div
-        className="absolute top-1/3 -right-48 w-96 h-96 bg-white/5 rounded-full blur-[130px] pointer-events-none z-0"
+        className="absolute top-1/3 -right-48 w-96 h-96 bg-[#10B981]/10 rounded-full blur-[130px] pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -82,14 +82,14 @@ export function Hero({ onOpenAuth }: HeroProps) {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-md text-xs font-medium text-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.08)] mb-8"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/15 backdrop-blur-md text-xs font-medium text-[#D1FAE5] shadow-[0_0_20px_rgba(16,185,129,0.15)] mb-8"
         >
-          <span className="flex h-2 w-2 rounded-full bg-white animate-pulse" />
-          <span className="text-zinc-300">Nexora 2.0 Released</span>
-          <span className="text-zinc-500">•</span>
-          <span className="text-white font-semibold flex items-center gap-1">
+          <span className="flex h-2 w-2 rounded-full bg-[#10B981] animate-pulse" />
+          <span className="text-[#D1FAE5]/90">Nexora 2.0 Released</span>
+          <span className="text-[#10B981]">•</span>
+          <span className="text-[#D1FAE5] font-semibold flex items-center gap-1">
             Agentic RAG & Multi-Agent Engine
-            <Sparkles className="w-3.5 h-3.5 inline text-zinc-300" />
+            <Sparkles className="w-3.5 h-3.5 inline text-[#10B981]" />
           </span>
         </motion.div>
 
@@ -98,10 +98,10 @@ export function Hero({ onOpenAuth }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl leading-[1.12]"
+          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#FFFFFF] max-w-5xl leading-[1.12]"
         >
           Intelligent AI Workspace for{" "}
-          <span className="bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(255,255,255,0.25)]">
+          <span className="bg-gradient-to-r from-white via-[#D1FAE5] to-[#10B981] bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(16,185,129,0.35)]">
             Multi-Agents, Video RAG
           </span>{" "}
           & Dynamic UI
@@ -112,14 +112,14 @@ export function Hero({ onOpenAuth }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="mt-6 text-base sm:text-xl text-slate-300/90 max-w-3xl leading-relaxed font-normal"
+          className="mt-6 text-base sm:text-xl text-[#D1FAE5]/85 max-w-3xl leading-relaxed font-normal"
         >
           Orchestrate stateful LangGraph agents, ground queries in YouTube videos and
           documents with pgvector, and stream interactive Generative UI cards — with zero
           permanent disk footprint.
         </motion.p>
 
-        {/* Call to Actions (Monochrome ShimmerButton + Glass Button) */}
+        {/* Call to Actions (Emerald ShimmerButton + Glass Button) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -128,10 +128,10 @@ export function Hero({ onOpenAuth }: HeroProps) {
         >
           <ShimmerButton
             onClick={handleGetStarted}
-            shimmerColor="#ffffff"
-            background="linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%)"
+            shimmerColor="#D1FAE5"
+            background="linear-gradient(135deg, #10B981 0%, #059669 100%)"
             borderRadius="14px"
-            className="shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.35)] font-bold text-black px-8 py-3.5 text-sm sm:text-base flex items-center gap-2 cursor-pointer border-none"
+            className="shadow-[0_0_30px_rgba(16,185,129,0.35)] hover:shadow-[0_0_40px_rgba(16,185,129,0.5)] font-bold text-black px-8 py-3.5 text-sm sm:text-base flex items-center gap-2 cursor-pointer border-none"
           >
             <span className="text-black font-semibold">Start Free with Nexora</span>
             <ArrowRight className="w-4 h-4 text-black transition-transform group-hover:translate-x-1" />
@@ -141,9 +141,9 @@ export function Hero({ onOpenAuth }: HeroProps) {
             size="lg"
             variant="outline"
             onClick={handleSignIn}
-            className="rounded-xl border-white/[0.15] bg-[#0A101A]/80 hover:bg-white/10 text-slate-200 hover:text-white px-6 py-3.5 backdrop-blur-md transition-all text-sm sm:text-base font-medium shadow-sm hover:border-white/40 cursor-pointer"
+            className="rounded-xl border-white/[0.15] bg-[#141414]/90 hover:bg-[#1a1a1a] text-[#FFFFFF] hover:text-white px-6 py-3.5 backdrop-blur-md transition-all text-sm sm:text-base font-medium shadow-sm hover:border-[#10B981]/50 cursor-pointer"
           >
-            <Play className="w-4 h-4 mr-2 text-white fill-white/20" />
+            <Play className="w-4 h-4 mr-2 text-[#10B981] fill-[#10B981]/20" />
             Sign In / Live Preview
           </Button>
         </motion.div>
@@ -153,36 +153,36 @@ export function Hero({ onOpenAuth }: HeroProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400"
+          className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-[#D1FAE5]/75"
         >
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-zinc-300" />
+            <ShieldCheck className="w-4 h-4 text-[#10B981]" />
             <span>Zero Disk Document Storage</span>
           </div>
           <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-zinc-300" />
+            <Cpu className="w-4 h-4 text-[#10B981]" />
             <span>LangGraph Multi-Agent Orchestration</span>
           </div>
           <div className="flex items-center gap-2">
-            <Zap className="w-4 h-4 text-zinc-300" />
+            <Zap className="w-4 h-4 text-[#10B981]" />
             <span>Fast Sub-120ms Vector Retrieval</span>
           </div>
         </motion.div>
 
-        {/* Product Interactive Preview with Monochrome BorderBeam */}
+        {/* Product Interactive Preview with Emerald BorderBeam */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-          className="relative mt-16 sm:mt-20 w-full max-w-6xl rounded-2xl p-1 bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-transparent shadow-[0_20px_80px_rgba(0,0,0,0.85)]"
+          className="relative mt-16 sm:mt-20 w-full max-w-6xl rounded-2xl p-1 bg-gradient-to-b from-[#10B981]/30 via-white/[0.04] to-transparent shadow-[0_20px_80px_rgba(0,0,0,0.85)]"
         >
           <div className="relative rounded-2xl overflow-hidden">
             <BorderBeam
               size={280}
               duration={12}
               delay={0}
-              colorFrom="#ffffff"
-              colorTo="#71717a"
+              colorFrom="#10B981"
+              colorTo="#D1FAE5"
               borderWidth={1.8}
             />
             <HeroProductPreview />

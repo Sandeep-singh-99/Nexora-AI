@@ -4,20 +4,20 @@ import { FOOTER_COLUMNS } from "@/lib/constants";
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#030509] text-slate-300 border-t border-white/[0.08] pt-16 pb-12 overflow-hidden font-sans">
+    <footer className="relative bg-[#0A0A0A] text-[#D1FAE5]/75 border-t border-white/[0.08] pt-16 pb-12 overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-12 pb-16 border-b border-white/[0.06]">
           {/* Brand Column (Spans 2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" aria-label="Nexora Homepage" className="flex items-center gap-2.5 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg">
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 border border-white/20">
+            <Link href="/" aria-label="Nexora Homepage" className="flex items-center gap-2.5 inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-lg">
+              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30">
                 <svg
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="text-white"
+                  className="text-[#10B981]"
                   aria-hidden="true"
                 >
                   <path
@@ -29,11 +29,11 @@ export function Footer() {
                   />
                 </svg>
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">
+              <span className="text-xl font-bold tracking-tight text-[#FFFFFF]">
                 Nexora
               </span>
             </Link>
-            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#D1FAE5]/70 max-w-sm leading-relaxed">
               Your knowledge. Your research. One intelligent workspace.
             </p>
           </div>
@@ -41,7 +41,7 @@ export function Footer() {
           {/* Links Columns */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="space-y-3.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#FFFFFF]">
                 {col.title}
               </p>
               <ul className="space-y-2 text-sm">
@@ -49,7 +49,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="hover:text-white text-slate-400 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded"
+                      className="hover:text-[#10B981] text-[#D1FAE5]/70 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#10B981] rounded"
                     >
                       {link.label}
                     </a>
@@ -61,7 +61,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#EDE9FE]/60">
           <p>&copy; 2026 Nexora AI. All rights reserved.</p>
 
           {/* Social Icons (GitHub, X/Twitter, LinkedIn) */}
@@ -70,7 +70,7 @@ export function Footer() {
               href="https://github.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="p-2 rounded-lg text-[#EDE9FE]/70 hover:text-white hover:bg-white/5 transition-colors"
               aria-label="GitHub"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -81,7 +81,7 @@ export function Footer() {
               href="https://x.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="p-2 rounded-lg text-[#EDE9FE]/70 hover:text-white hover:bg-white/5 transition-colors"
               aria-label="X / Twitter"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -92,7 +92,7 @@ export function Footer() {
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="p-2 rounded-lg text-[#EDE9FE]/70 hover:text-white hover:bg-white/5 transition-colors"
               aria-label="LinkedIn"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">

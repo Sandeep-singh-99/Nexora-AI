@@ -70,15 +70,16 @@
   }
 
   .dark {
-    --background: #05070b;
-    --secondary-bg: #0a0f18;
-    --card-bg: #0d131d;
-    --footer-bg: #030509;
+    --background: #0A0A0A;
+    --secondary-bg: #141414;
+    --card-bg: #111111;
+    --footer-bg: #0A0A0A;
     --border-subtle: rgba(255, 255, 255, 0.08);
-    --text-primary: #f5f7fa;
-    --text-secondary: #98a2b3;
-    --text-muted: #667085;
-    --accent-text: #34d399;
+    --text-primary: #FFFFFF;
+    --text-secondary: #D1FAE5;
+    --text-muted: #94a3b8;
+    --accent-primary: #10B981;
+    --accent-text: #10B981;
   }
 
   [data-accent="emerald"] {
@@ -214,14 +215,14 @@
 
 /* Glassmorphism & custom utility classes */
 .glass-panel {
-  background: rgba(13, 19, 29, 0.7);
+  background: rgba(17, 17, 17, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-nav {
-  background: rgba(5, 7, 11, 0.75);
+  background: rgba(10, 10, 10, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);

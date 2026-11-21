@@ -50,17 +50,17 @@ function HomeContent() {
   // If user is already logged in, show redirecting state while navigating
   if (user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#05070B] text-slate-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#0A0A0A] text-[#D1FAE5]/70">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 rounded-full border-2 border-white border-t-transparent animate-spin" />
-          <p className="text-sm font-medium text-slate-400">Redirecting to chat...</p>
+          <div className="h-8 w-8 rounded-full border-2 border-[#10B981] border-t-transparent animate-spin" />
+          <p className="text-sm font-medium text-[#D1FAE5]/80">Redirecting to chat...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#05070B] text-[#F5F7FA] selection:bg-white/20 selection:text-white">
+    <div className="flex flex-col min-h-screen bg-[#0A0A0A] text-[#FFFFFF] selection:bg-[#10B981]/30 selection:text-[#D1FAE5]">
       <Navbar onOpenAuth={handleOpenAuth} />
       <main id="main-content" className="flex-1">
         <Hero onOpenAuth={handleOpenAuth} />

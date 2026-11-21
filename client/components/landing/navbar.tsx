@@ -33,7 +33,7 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-[#05070B]/80 backdrop-blur-md border-b border-white/[0.08] py-3.5 shadow-2xl"
+            ? "bg-[#0A0A0A]/85 backdrop-blur-md border-b border-white/[0.08] py-3.5 shadow-2xl"
             : "bg-transparent py-5"
         }`}
       >
@@ -42,16 +42,16 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
           <Link
             href="/"
             aria-label="Nexora Homepage"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg p-1"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-lg p-1"
           >
-            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-white/20 group-hover:border-white/50 transition-all shadow-inner">
+            <div className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 group-hover:border-[#10B981]/60 transition-all shadow-inner">
               <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="text-white transition-colors"
+                className="text-[#10B981] transition-colors"
                 aria-hidden="true"
               >
                 <path
@@ -61,16 +61,16 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle cx="4" cy="5" r="1.5" fill="#FFFFFF" />
-                <circle cx="10" cy="14" r="1.5" fill="#E4E4E7" />
-                <circle cx="20" cy="19" r="1.5" fill="#A1A1AA" />
+                <circle cx="4" cy="5" r="1.5" fill="#10B981" />
+                <circle cx="10" cy="14" r="1.5" fill="#34D399" />
+                <circle cx="20" cy="19" r="1.5" fill="#D1FAE5" />
               </svg>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xl font-bold tracking-tight text-white font-sans">
+              <span className="text-xl font-bold tracking-tight text-[#FFFFFF] font-sans">
                 Nexora
               </span>
-              <span className="text-[10px] font-mono font-medium text-zinc-300 bg-white/10 px-1.5 py-0.5 rounded border border-white/15">
+              <span className="text-[10px] font-mono font-medium text-[#D1FAE5] bg-[#10B981]/15 px-1.5 py-0.5 rounded border border-[#10B981]/30">
                 v2.0
               </span>
             </div>
@@ -82,7 +82,7 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-slate-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded px-1.5 py-0.5"
+                className="text-sm font-medium text-[#D1FAE5]/75 hover:text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded px-1.5 py-0.5"
               >
                 {item.label}
               </a>
@@ -97,20 +97,20 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
               <div className="flex items-center gap-3">
                 <Link
                   href="/chat"
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-white text-black font-semibold hover:bg-zinc-200 text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-white/10 cursor-pointer active:scale-[0.98]"
+                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#10B981] text-black font-semibold hover:bg-[#10B981]/90 text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-[#10B981]/30 cursor-pointer active:scale-[0.98]"
                 >
                   <MessageSquare className="w-4 h-4 fill-black" />
                   <span>Go to Chat</span>
                 </Link>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-white/[0.05] border border-white/10 rounded-xl text-xs text-slate-300">
-                  <UserIcon className="w-3.5 h-3.5 text-zinc-300" />
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-white/[0.05] border border-white/10 rounded-xl text-xs text-[#D1FAE5]">
+                  <UserIcon className="w-3.5 h-3.5 text-[#10B981]" />
                   <span className="max-w-[140px] truncate">{user.email}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => logoutMutation.mutate()}
                   disabled={logoutMutation.isPending}
-                  className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-rose-400 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 text-xs text-[#D1FAE5]/70 hover:text-rose-400 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
                   aria-label="Sign Out"
                   title="Sign Out"
                 >
@@ -123,14 +123,14 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => onOpenAuth?.("signin")}
-                  className="text-sm font-medium text-slate-300 hover:text-white px-3 py-2 transition-colors hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
+                  className="text-sm font-medium text-[#D1FAE5]/80 hover:text-[#FFFFFF] px-3 py-2 transition-colors hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] rounded-lg"
                 >
                   Sign In
                 </button>
                 <Button
                   variant="primary"
                   size="default"
-                  className="relative group overflow-hidden shadow-lg shadow-white/10 hover:shadow-white/20 rounded-xl bg-white text-black hover:bg-zinc-200 font-semibold"
+                  className="relative group overflow-hidden shadow-lg shadow-[#10B981]/25 hover:shadow-[#10B981]/40 rounded-xl bg-[#10B981] text-black hover:bg-[#10B981]/90 font-semibold"
                   onClick={() => onOpenAuth?.("signup")}
                 >
                   <span className="relative z-10 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-black">
@@ -146,7 +146,7 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="md:hidden p-2 text-slate-300 hover:text-white rounded-lg hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="md:hidden p-2 text-[#D1FAE5]/80 hover:text-white rounded-lg hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
             aria-label="Open navigation menu"
           >
             <Menu className="w-6 h-6" />
@@ -157,14 +157,14 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
       {/* Mobile Drawer Navigation (Sheet) */}
       <Sheet isOpen={mobileOpen} onClose={() => setMobileOpen(false)}>
         <div className="flex items-center gap-2.5 mb-8">
-          <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 border border-white/20">
+          <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30">
             <svg
               width="18"
               height="18"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="text-white"
+              className="text-[#10B981]"
             >
               <path
                 d="M4 19L4 5L10 14L16 5L20 5L20 19"
@@ -175,7 +175,7 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
               />
             </svg>
           </div>
-          <span className="text-lg font-bold text-white">Nexora AI</span>
+          <span className="text-lg font-bold text-[#FFFFFF]">Nexora AI</span>
         </div>
 
         <nav className="flex flex-col space-y-4">
@@ -187,7 +187,7 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
                 setMobileOpen(false);
                 document.getElementById(item.href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="text-base font-medium text-slate-300 hover:text-white transition-colors py-2 border-b border-white/5 flex items-center justify-between"
+              className="text-base font-medium text-[#D1FAE5]/80 hover:text-white transition-colors py-2 border-b border-white/5 flex items-center justify-between"
             >
               <span>{item.label}</span>
               <ArrowRight className="w-4 h-4 text-slate-500" />
@@ -201,13 +201,13 @@ export function Navbar({ onOpenAuth }: NavbarProps) {
               <Link
                 href="/chat"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 text-sm font-semibold text-black bg-white hover:bg-zinc-200 rounded-xl transition-colors cursor-pointer shadow-lg shadow-white/10"
+                className="w-full flex items-center justify-center gap-2 py-3 text-sm font-semibold text-black bg-[#10B981] hover:bg-[#10B981]/90 rounded-xl transition-colors cursor-pointer shadow-lg shadow-[#10B981]/25"
               >
                 <MessageSquare className="w-4 h-4 fill-black" />
                 <span>Go to Workspace / Chat</span>
               </Link>
-              <div className="flex items-center gap-2 px-3 py-2 bg-white/5 rounded-xl text-xs text-slate-300">
-                <UserIcon className="w-4 h-4 text-zinc-300" />
+              <div className="flex items-center gap-2 px-3 py-2 bg-white/5 rounded-xl text-xs text-[#D1FAE5]">
+                <UserIcon className="w-4 h-4 text-[#10B981]" />
                 <span className="truncate">{user.email}</span>
               </div>
               <button
