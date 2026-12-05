@@ -38,9 +38,23 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 
 async def init_db() -> None:
-    """Create database tables if they do not exist."""
+    """Create database tables if they do not exist and apply idempotent column migrations."""
+    from sqlalchemy import text
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        if conn.dialect.name == "postgresql":
+            alter_statements = [
+                "ALTER TABLE documents ADD COLUMN IF NOT EXISTS status VARCHAR(32) NOT NULL DEFAULT 'ready'",
+                "ALTER TABLE documents ADD COLUMN IF NOT EXISTS error_message TEXT",
+                "ALTER TABLE documents ADD COLUMN IF NOT EXISTS file_hash VARCHAR(64)",
+                "ALTER TABLE documents ADD COLUMN IF NOT EXISTS storage_provider VARCHAR(32)",
+                "ALTER TABLE documents ADD COLUMN IF NOT EXISTS storage_public_id VARCHAR(512)",
+                "ALTER TABLE documents ADD COLUMN IF NOT EXISTS storage_url TEXT",
+                "CREATE INDEX IF NOT EXISTS ix_documents_file_hash ON documents (file_hash)",
+            ]
+            for stmt in alter_statements:
+                await conn.execute(text(stmt))
 
 
 # psycopg connection pool for LangGraph distributed checkpointer

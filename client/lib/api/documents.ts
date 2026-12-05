@@ -2,6 +2,8 @@ import { api } from "./axios";
 import {
   UserDocument,
   DocumentListResponse,
+  UploadedDocumentsResponse,
+  DocumentViewResponse,
   DocumentQueryRequest,
   DocumentQueryResponse,
   YouTubeDocumentResponse,
@@ -100,6 +102,29 @@ export async function uploadDocumentApi(
 export async function fetchDocumentsApi(): Promise<UserDocument[]> {
   const response = await api.get<DocumentListResponse>("/documents");
   return response.data.documents || [];
+}
+
+export async function fetchUploadedDocumentsApi(params?: {
+  fileType?: "pdf" | "docx";
+  search?: string;
+}): Promise<UploadedDocumentsResponse> {
+  const response = await api.get<UploadedDocumentsResponse>("/documents/uploads", {
+    params: {
+      ...(params?.fileType ? { file_type: params.fileType } : {}),
+      ...(params?.search ? { search: params.search } : {}),
+    },
+  });
+  return response.data;
+}
+
+export async function fetchDocumentViewApi(documentId: string): Promise<DocumentViewResponse> {
+  const response = await api.get<DocumentViewResponse>(`/documents/${documentId}/view`);
+  return response.data;
+}
+
+export async function fetchDocumentDownloadUrlApi(documentId: string): Promise<string> {
+  const response = await api.get<{ download_url: string }>(`/documents/${documentId}/download`);
+  return response.data.download_url;
 }
 
 export async function fetchDocumentByIdApi(documentId: string): Promise<UserDocument> {

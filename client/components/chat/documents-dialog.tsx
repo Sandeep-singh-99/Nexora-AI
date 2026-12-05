@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge"
 import { UserDocument } from "@/types/document"
 import {
   fetchDocumentsApi,
+  fetchDocumentByIdApi,
   uploadDocumentApi,
   deleteDocumentApi,
   ingestYouTubeVideoApi,
@@ -85,6 +86,26 @@ export function DocumentsDialog({
     }
   }, [isOpen])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const processingDocs = documents.filter((d) => d.status === "processing")
+    if (processingDocs.length === 0) return
+
+    const timer = setInterval(async () => {
+      try {
+        const updatedList = await Promise.all(
+          processingDocs.map((d) => fetchDocumentByIdApi(d.id).catch(() => d))
+        )
+        const byId = new Map(updatedList.map((d) => [d.id, d]))
+        setDocuments((prev) => prev.map((d) => byId.get(d.id) ?? d))
+      } catch {
+        // Ignore transient polling errors
+      }
+    }, 2500)
+
+    return () => clearInterval(timer)
+  }, [isOpen, documents])
+
   const loadDocuments = async () => {
     setIsLoading(true)
     setErrorMsg(null)
@@ -113,9 +134,16 @@ export function DocumentsDialog({
     setIsUploading(true)
     try {
       const doc = await uploadDocumentApi(file, confirmSensitive)
-      setDocuments((prev) => [doc, ...prev])
+      setDocuments((prev) => {
+        const exists = prev.some((d) => d.id === doc.id)
+        return exists ? prev.map((d) => (d.id === doc.id ? doc : d)) : [doc, ...prev]
+      })
       setJustUploadedDoc(doc)
-      setSuccessMsg(`"${file.name}" indexed successfully (${doc.total_chunks} chunks).`)
+      if (doc.status === "processing") {
+        setSuccessMsg(`"${file.name}" uploaded. Indexing chunks & embeddings in background...`)
+      } else {
+        setSuccessMsg(`"${file.name}" indexed successfully (${doc.total_chunks} chunks).`)
+      }
       onDocumentUploaded?.(doc)
     } catch (err: any) {
       if (err instanceof SensitiveDataError) {
@@ -446,6 +474,19 @@ export function DocumentsDialog({
                             <p className="text-xs font-semibold text-slate-200 truncate group-hover:text-emerald-300 transition-colors">
                               {doc.filename}
                             </p>
+                            {doc.status === "processing" && (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-amber-300 bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30">
+                                <Loader2 className="h-3 w-3 animate-spin" /> Indexing
+                              </span>
+                            )}
+                            {doc.status === "failed" && (
+                              <span
+                                title={doc.error_message || "Indexing failed"}
+                                className="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-rose-300 bg-rose-500/15 px-1.5 py-0.5 rounded border border-rose-500/30"
+                              >
+                                <AlertCircle className="h-3 w-3" /> Failed
+                              </span>
+                            )}
                             {isCurrentlyActive && (
                               <span className="inline-flex items-center gap-1 text-[10px] font-mono font-medium text-emerald-400 bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30">
                                 <Check className="h-3 w-3" /> Active
@@ -462,6 +503,11 @@ export function DocumentsDialog({
                               {doc.total_chunks} chunks
                             </span>
                           </div>
+                          {doc.status === "failed" && doc.error_message && (
+                            <p className="text-[10px] text-rose-400 mt-1 truncate">
+                              {doc.error_message}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -479,8 +525,9 @@ export function DocumentsDialog({
                           <Button
                             size="sm"
                             variant="outline"
+                            disabled={doc.status === "processing" || doc.status === "failed"}
                             onClick={() => handleSelectToChat(doc)}
-                            className="h-8 text-xs px-2.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:text-white cursor-pointer"
+                            className="h-8 text-xs px-2.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:text-white cursor-pointer disabled:opacity-40"
                           >
                             <MessageSquareText className="h-3.5 w-3.5 mr-1" />
                             Chat with this Doc

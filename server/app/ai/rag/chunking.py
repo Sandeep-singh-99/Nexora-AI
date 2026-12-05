@@ -54,6 +54,8 @@ def chunk_document_items(
             if not cleaned_split:
                 continue
 
+            contextual_content = f"[Document: {filename} | Page {page_num}]\n{cleaned_split}"
+
             chunk_meta = {
                 "filename": filename,
                 "document_id": str(document_id),
@@ -65,7 +67,7 @@ def chunk_document_items(
 
             chunks.append(
                 DocumentChunkItem(
-                    content=cleaned_split,
+                    content=contextual_content,
                     chunk_index=global_index,
                     page_number=page_num,
                     document_id=document_id,

@@ -1,8 +1,10 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { ConversationSession } from "@/types/chat"
-import { Plus, Search, MessageSquare, Trash2, Edit3, Settings, Sparkles, MoreHorizontal, Loader2, Pin, Brain } from "lucide-react"
+import { Plus, Search, MessageSquare, Trash2, Edit3, Settings, Sparkles, MoreHorizontal, Loader2, Pin, Brain, FileText } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -42,10 +44,13 @@ export function SidebarContent({
   onRenameConversation,
   onTogglePinConversation,
   onOpenSettings,
+  onCloseMobile,
   onToggleCollapse,
   isMessagesLoading,
 }: ChatSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("")
+  const pathname = usePathname()
+  const isDocumentsRoute = pathname?.startsWith("/chat/documents")
   const { data: user } = useCurrentUser()
   const { accentConfig } = useAppearance()
 
@@ -81,7 +86,7 @@ export function SidebarContent({
         <Button
           onClick={onNewChat}
           className={cn(
-            "w-full mb-4 flex items-center justify-center gap-2 rounded-xl py-2.5 h-10 px-4 text-xs font-bold text-white shadow-md active:scale-[0.98] transition-all cursor-pointer border-0",
+            "w-full mb-2.5 flex items-center justify-center gap-2 rounded-xl py-2.5 h-10 px-4 text-xs font-bold text-white shadow-md active:scale-[0.98] transition-all cursor-pointer border-0",
             accentConfig.gradient,
             accentConfig.hoverGradient
           )}
@@ -89,6 +94,21 @@ export function SidebarContent({
           <Plus className="h-4 w-4 stroke-[3]" />
           <span>New Chat</span>
         </Button>
+
+        {/* Uploaded Documents Route Link */}
+        <Link
+          href="/chat/documents"
+          onClick={() => onCloseMobile?.()}
+          className={cn(
+            "w-full mb-4 flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all border",
+            isDocumentsRoute
+              ? cn(accentConfig.activeBg, accentConfig.activeText, accentConfig.activeBorder, "shadow-sm")
+              : "border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-white"
+          )}
+        >
+          <FileText className={cn("h-4 w-4 shrink-0", isDocumentsRoute ? accentConfig.activeText : "text-slate-500 dark:text-slate-400")} />
+          <span>Uploaded Documents</span>
+        </Link>
 
         {/* Search Bar using shadcn Input */}
         <div className="relative mb-4">

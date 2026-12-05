@@ -74,6 +74,20 @@ class Settings:
     COOKIE_DOMAIN: Optional[str] = os.getenv("COOKIE_DOMAIN") or None
     COOKIE_SAMESITE: str = os.getenv("COOKIE_SAMESITE", "lax")
 
+    # Cloudinary (optional object storage for uploaded documents)
+    CLOUDINARY_CLOUD_NAME: str = os.getenv("CLOUDINARY_CLOUD_NAME", "").strip()
+    CLOUDINARY_API_KEY: str = os.getenv("CLOUDINARY_API_KEY", "").strip()
+    CLOUDINARY_API_SECRET: str = os.getenv("CLOUDINARY_API_SECRET", "").strip()
+    CLOUDINARY_FOLDER: str = os.getenv("CLOUDINARY_FOLDER", "nexora/documents").strip() or "nexora/documents"
+
+    @property
+    def cloudinary_enabled(self) -> bool:
+        return bool(
+            self.CLOUDINARY_CLOUD_NAME
+            and self.CLOUDINARY_API_KEY
+            and self.CLOUDINARY_API_SECRET
+        )
+
     @property
     def get_async_database_url(self) -> str:
         """Return database URL compatible with asyncpg."""

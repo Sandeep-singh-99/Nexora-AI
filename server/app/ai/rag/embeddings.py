@@ -11,6 +11,10 @@ _embedding_model = None
 TARGET_DIM = 768
 
 
+class EmbeddingGenerationError(Exception):
+    """Raised when vector embedding generation fails or returns an invalid dimension."""
+
+
 class GeminiQuotaExceededError(Exception):
     """Raised when Google Gemini embedding token quota or rate limit is exceeded."""
     def __init__(self, message: str = "Google Gemini embedding token quota exceeded. Please wait a moment or check your Gemini API quota."):
@@ -62,67 +66,65 @@ def _get_or_create_model(api_key: Optional[str] = None):
     return _embedding_model
 
 
-def _pad_or_truncate_vector(vector: List[float], target_dim: int = TARGET_DIM) -> List[float]:
+def _validate_vector_dim(vector: List[float], target_dim: int = TARGET_DIM) -> List[float]:
     """Ensures vector matches exact required dimension for pgvector."""
-    if len(vector) < target_dim:
-        return vector + [0.0] * (target_dim - len(vector))
-    elif len(vector) > target_dim:
-        return vector[:target_dim]
+    if len(vector) != target_dim:
+        raise EmbeddingGenerationError(
+            f"Embedding dimension mismatch: expected {target_dim}, got {len(vector)}. "
+            "Check your configured embedding model dimensions."
+        )
     return vector
 
 
-def _generate_fallback_vector(text: str, target_dim: int = TARGET_DIM) -> List[float]:
-    """Deterministic fallback pseudo-vector if embedding model is unavailable."""
-    hash_bytes = hashlib.sha256(text.encode("utf-8")).digest()
-    fallback = [((b / 255.0) - 0.5) for b in hash_bytes]
-    full_fallback = (fallback * (target_dim // len(fallback) + 1))[:target_dim]
-    return full_fallback
-
-
 def get_embedding_vector(text: str, custom_api_key: Optional[str] = None) -> List[float]:
-    """Generates a 768-dimensional float vector embedding for single text string using Google Gemini."""
+    """Generates a 768-dimensional float vector embedding for a single text string."""
     clean_text = text.strip() if text else ""
     if not clean_text:
         return [0.0] * TARGET_DIM
 
     model = _get_or_create_model(api_key=custom_api_key)
-    if model is not None:
-        try:
-            if hasattr(model, "embed_query"):
-                raw_vec = model.embed_query(clean_text)
-            else:
-                raw_vec = model.encode(clean_text).tolist()
-            return _pad_or_truncate_vector(raw_vec)
-        except Exception as e:
-            if is_gemini_quota_error(e):
-                logger.error(f"Google Gemini embedding token quota exceeded: {e}")
-                raise GeminiQuotaExceededError(f"Google Gemini embedding token quota exceeded: {e}") from e
-            logger.warning(f"Error computing embedding: {e}; using fallback vector.")
+    if model is None:
+        raise EmbeddingGenerationError("Embedding model is not initialized or API key is missing.")
 
-    return _generate_fallback_vector(clean_text)
+    try:
+        if hasattr(model, "embed_query"):
+            raw_vec = model.embed_query(clean_text)
+        else:
+            raw_vec = model.encode(clean_text).tolist()
+        return _validate_vector_dim(raw_vec)
+    except EmbeddingGenerationError:
+        raise
+    except Exception as e:
+        if is_gemini_quota_error(e):
+            logger.error(f"Google Gemini embedding token quota exceeded: {e}")
+            raise GeminiQuotaExceededError(f"Google Gemini embedding token quota exceeded: {e}") from e
+        logger.error(f"Error computing embedding: {e}")
+        raise EmbeddingGenerationError(f"Failed to generate embedding: {e}") from e
 
 
 def get_batch_embedding_vectors(texts: List[str], custom_api_key: Optional[str] = None) -> List[List[float]]:
-    """Generates 768-dimensional float vector embeddings for a list of texts in batch using Google Gemini."""
+    """Generates 768-dimensional float vector embeddings for a list of texts in batch."""
     if not texts:
         return []
 
     model = _get_or_create_model(api_key=custom_api_key)
-    if model is not None:
-        try:
-            # Batch encode for high efficiency
-            if hasattr(model, "embed_documents"):
-                raw_vectors = model.embed_documents(texts)
-            else:
-                raw_vectors = model.encode(texts, show_progress_bar=False).tolist()
-            return [_pad_or_truncate_vector(v) for v in raw_vectors]
-        except Exception as e:
-            if is_gemini_quota_error(e):
-                logger.error(f"Google Gemini embedding token quota exceeded: {e}")
-                raise GeminiQuotaExceededError(f"Google Gemini embedding token quota exceeded: {e}") from e
-            logger.warning(f"Error computing batch embeddings: {e}; falling back to individual generation.")
+    if model is None:
+        raise EmbeddingGenerationError("Embedding model is not initialized or API key is missing.")
 
-    return [get_embedding_vector(t, custom_api_key=custom_api_key) for t in texts]
+    try:
+        if hasattr(model, "embed_documents"):
+            raw_vectors = model.embed_documents(texts)
+        else:
+            raw_vectors = model.encode(texts, show_progress_bar=False).tolist()
+        return [_validate_vector_dim(v) for v in raw_vectors]
+    except EmbeddingGenerationError:
+        raise
+    except Exception as e:
+        if is_gemini_quota_error(e):
+            logger.error(f"Google Gemini embedding token quota exceeded: {e}")
+            raise GeminiQuotaExceededError(f"Google Gemini embedding token quota exceeded: {e}") from e
+        logger.warning(f"Error computing batch embeddings: {e}; falling back to individual generation.")
+        return [get_embedding_vector(t, custom_api_key=custom_api_key) for t in texts]
 
 
 async def aget_embedding_vector(text: str) -> List[float]:

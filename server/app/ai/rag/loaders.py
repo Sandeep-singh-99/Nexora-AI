@@ -77,7 +77,7 @@ def load_pdf_from_bytes(filename: str, content_bytes: bytes) -> List[DocumentIte
     total_chars = sum(len(t) for t in pages_text)
     avg_chars_per_page = total_chars / total_pages
 
-    # Detect if PDF is scanned (text extraction is insufficient)
+    # Detect if PDF is predominantly scanned
     is_scanned = avg_chars_per_page < SCANNED_PAGE_CHAR_THRESHOLD
 
     items: List[DocumentItem] = []
@@ -85,8 +85,8 @@ def load_pdf_from_bytes(filename: str, content_bytes: bytes) -> List[DocumentIte
         page_num = i + 1
         page_text = pages_text[i]
 
-        # Use OCR only when the page text is insufficient and document is scanned
-        if is_scanned and len(page_text) < SCANNED_PAGE_CHAR_THRESHOLD:
+        # Attempt OCR on any page with insufficient native text (handles both full-scan and mixed PDFs)
+        if len(page_text) < SCANNED_PAGE_CHAR_THRESHOLD:
             ocr_text = _try_ocr_on_pdf_page(page, page_num)
             if ocr_text:
                 page_text = f"{page_text}\n{ocr_text}".strip() if page_text else ocr_text

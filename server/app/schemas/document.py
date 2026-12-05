@@ -11,12 +11,24 @@ class DocumentResponse(BaseModel):
     file_size_bytes: int
     total_pages: int
     total_chunks: int
+    status: str = "ready"
+    error_message: Optional[str] = None
+    storage_provider: Optional[str] = None
+    storage_url: Optional[str] = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
 
 class DocumentListResponse(BaseModel):
+    documents: List[DocumentResponse]
+
+
+class UploadedDocumentsResponse(BaseModel):
+    total_count: int
+    pdf_count: int
+    docx_count: int
+    total_size_bytes: int
     documents: List[DocumentResponse]
 
 
@@ -30,6 +42,12 @@ class DocumentChunkResponse(BaseModel):
     similarity_score: Optional[float] = None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class DocumentViewResponse(BaseModel):
+    document: DocumentResponse
+    view_url: Optional[str] = None
+    chunks: List[DocumentChunkResponse] = Field(default_factory=list)
 
 
 class DocumentQueryRequest(BaseModel):

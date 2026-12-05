@@ -57,9 +57,9 @@ async def retrieve_node(state: RagAgentState) -> dict:
                 db=session,
                 user_id=user_uuid,
                 query=search_q,
-                limit=4,
+                limit=6,
                 document_id=doc_uuid,
-                threshold=0.25,
+                threshold=0.20,
             )
         except Exception as e:
             logger.error(f"Error executing similarity search: {e}")
@@ -88,6 +88,13 @@ async def evaluate_node(state: RagAgentState) -> dict:
     """Evaluates whether retrieved chunks contain sufficient information to answer user query."""
     query = state.get("query", "")
     chunks = state.get("retrieved_chunks", [])
+
+    # Fast-path: skip extra LLM grader round-trip when retrieval confidence is already high
+    if chunks and max(c.similarity_score for c in chunks) >= 0.72:
+        return {
+            "is_sufficient": True,
+            "current_search_query": query,
+        }
 
     evaluation: SufficiencyEvaluation = await aevaluate_context_sufficiency(query, chunks)
     return {

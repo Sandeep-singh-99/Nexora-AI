@@ -14,7 +14,7 @@ def utc_now() -> datetime:
 
 
 class Document(Base):
-    """Metadata record for a processed user document (original raw file is never stored)."""
+    """Metadata and storage record for a processed user document."""
     __tablename__ = "documents"
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -50,6 +50,32 @@ class Document(Base):
         Integer,
         default=0,
         nullable=False,
+    )
+    status: Mapped[str] = mapped_column(
+        String(32),
+        default="ready",
+        nullable=False,  # 'processing', 'ready', 'failed'
+    )
+    error_message: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
+    )
+    file_hash: Mapped[Optional[str]] = mapped_column(
+        String(64),
+        index=True,
+        nullable=True,
+    )
+    storage_provider: Mapped[Optional[str]] = mapped_column(
+        String(32),
+        nullable=True,
+    )
+    storage_public_id: Mapped[Optional[str]] = mapped_column(
+        String(512),
+        nullable=True,
+    )
+    storage_url: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
