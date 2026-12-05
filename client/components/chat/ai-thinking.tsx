@@ -32,10 +32,12 @@ export function AIThinking({
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className="my-2 max-w-xl rounded-xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#0D131D]/80 p-3 shadow-md dark:shadow-lg backdrop-blur-md transition-all">
+    <div className="my-2 max-w-xl rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/95 dark:bg-[#0D131D]/80 p-3 shadow-sm dark:shadow-lg backdrop-blur-md transition-all">
       <button
+        type="button"
         onClick={() => setExpanded(!expanded)}
-        className="flex w-full items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer"
+        aria-expanded={expanded}
+        className="flex w-full items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
       >
         <div className="flex items-center gap-2">
           <span className="relative flex h-3 w-3 items-center justify-center">

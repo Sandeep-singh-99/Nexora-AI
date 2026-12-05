@@ -35,7 +35,7 @@ function SourceCitations({ results }: { results: SearchResultItem[] }) {
   )
 
   return (
-    <div className="my-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0D131D]/90 border border-slate-200 dark:border-white/10 shadow-md">
+    <div className="my-3 p-3 rounded-2xl bg-slate-50/90 dark:bg-[#0D131D]/90 border border-slate-200/80 dark:border-white/[0.08] shadow-xs">
       <div className="flex items-center gap-1.5 text-xs font-semibold text-teal-600 dark:text-teal-400 mb-2.5 font-mono">
         <Globe className="h-3.5 w-3.5" />
         <span>Grounded Web Sources ({uniqueResults.length})</span>
@@ -102,7 +102,7 @@ function DocumentCitations({ content }: { content: string }) {
   }
 
   return (
-    <div className="my-3 p-3 rounded-2xl bg-white/90 dark:bg-[#0D131D]/90 border border-slate-200 dark:border-teal-500/20 shadow-md">
+    <div className="my-3 p-3 rounded-2xl bg-slate-50/90 dark:bg-[#0D131D]/90 border border-slate-200/80 dark:border-teal-500/20 shadow-xs">
       <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-2 font-mono">
         <FileText className="h-3.5 w-3.5" />
         <span>Grounded Document Sources ({citations.length})</span>
@@ -323,8 +323,8 @@ export function AssistantMessage({ message, onRegenerate, isPinned, onTogglePin 
   return (
     <div className={`flex w-full gap-3 my-5 group ${isPinned ? "relative pl-3 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-amber-400 before:rounded-full" : ""}`}>
       {/* Nexora AI Icon Avatar */}
-      <div className={cn("h-8 w-8 rounded-xl p-0.5 shadow-lg shrink-0 flex items-center justify-center", accentConfig.gradient)}>
-        <div className="h-full w-full rounded-[10px] bg-white dark:bg-[#05070B] flex items-center justify-center">
+      <div className={cn("h-8 w-8 rounded-xl p-[1.5px] shadow-sm shrink-0 flex items-center justify-center", accentConfig.gradient)}>
+        <div className="h-full w-full rounded-[10.5px] bg-white dark:bg-[#090D14] flex items-center justify-center">
           <Sparkles className={cn("h-4 w-4", accentConfig.activeText)} />
         </div>
       </div>

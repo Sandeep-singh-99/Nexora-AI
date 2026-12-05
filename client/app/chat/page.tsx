@@ -198,7 +198,7 @@ export default function ChatPage() {
 
     const onMouseMove = (moveEvent: MouseEvent) => {
       const deltaX = moveEvent.clientX - startX
-      const containerWidth = window.innerWidth - (isSidebarCollapsed ? 0 : 260)
+      const containerWidth = window.innerWidth - (isSidebarCollapsed ? 0 : 268)
       if (containerWidth <= 0) return
       const deltaPercent = (deltaX / containerWidth) * 100
       const newRatio = startRatio - deltaPercent
@@ -972,7 +972,7 @@ Click any line in the transcript above to seek the video player to that timestam
   }
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-[#0A0F18] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-150">
+    <div className="flex h-screen w-full overflow-hidden bg-white dark:bg-[#090D14] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-150">
       {/* Sidebar Component */}
       <ChatSidebar
         conversations={conversations}
@@ -992,13 +992,30 @@ Click any line in the transcript above to seek the video player to that timestam
       />
 
       {/* Main Chat Interface */}
-      <div className="flex flex-1 flex-col h-full overflow-hidden relative">
-        {/* Fixed Header with only one button to minimise/maximise sidebar */}
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex flex-1 flex-col h-full overflow-hidden relative focus:outline-none"
+      >
+        {/* Subtle ambient accent glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-24 h-64 opacity-40 dark:opacity-25 blur-3xl"
+          style={{
+            background: "radial-gradient(ellipse 60% 50% at 50% 0%, var(--accent-tint), transparent)",
+          }}
+        />
+
+        {/* Fixed Header */}
         <ChatHeader
           onToggleSidebar={handleToggleSidebar}
           isSidebarOpen={!isSidebarCollapsed}
+          onNewChat={handleNewChat}
           selectedModel={selectedModel}
           setSelectedModel={handleModelChange}
+          pinnedCount={pinnedItems.length}
+          pinnedItems={pinnedItems}
+          onSelectPinnedMessage={handleSelectPinnedMessage}
           onOpenSettings={handleOpenSettings}
         />
 
@@ -1110,8 +1127,8 @@ Click any line in the transcript above to seek the video player to that timestam
               {showScrollBottom && <ScrollToBottom onClick={scrollToBottom} />}
             </div>
 
-            {/* Dedicated Chat Input Area with clear spacing */}
-            <div className="shrink-0 px-4 md:px-8 pt-4 pb-6 bg-slate-50/90 dark:bg-[#0A0F18] border-t border-slate-200 dark:border-white/[0.06] transition-colors">
+            {/* Floating Chat Input Dock */}
+            <div className="shrink-0 px-4 md:px-8 pt-5 pb-5 bg-gradient-to-t from-white via-white/95 to-transparent dark:from-[#090D14] dark:via-[#090D14]/95 dark:to-transparent transition-colors">
               <div className="max-w-4xl mx-auto">
                 <ChatInput
                   input={input}
@@ -1135,11 +1152,14 @@ Click any line in the transcript above to seek the video player to that timestam
           {/* Draggable Divider Bar */}
           {isCanvasOpen && !isCanvasMaximized && (
             <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize artifact canvas"
               onMouseDown={handleMouseDownResizer}
-              className="w-1.5 hover:w-2 bg-slate-200 dark:bg-white/10 hover:bg-emerald-500/80 active:bg-emerald-500 cursor-col-resize transition-all shrink-0 z-20 flex items-center justify-center group select-none"
+              className="w-1.5 hover:w-2 bg-slate-200/80 dark:bg-white/[0.07] hover:bg-emerald-500/80 active:bg-emerald-500 cursor-col-resize transition-all shrink-0 z-20 flex items-center justify-center group select-none"
               title="Drag to resize split pane"
             >
-              <div className="w-0.5 h-8 rounded-full bg-slate-400 dark:bg-white/20 group-hover:bg-white" />
+              <div className="w-0.5 h-8 rounded-full bg-slate-400 dark:bg-white/25 group-hover:bg-white" />
             </div>
           )}
 
@@ -1155,7 +1175,7 @@ Click any line in the transcript above to seek the video player to that timestam
             </div>
           )}
         </div>
-      </div>
+      </main>
 
       {/* Settings & Personalization Dialog */}
       <SettingsDialog

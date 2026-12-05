@@ -2,6 +2,7 @@
 
 import React from "react"
 import { useArtifact } from "@/components/providers/artifact-provider"
+import { useAppearance } from "@/components/providers/theme-provider"
 import {
   PanelLeftClose,
   PanelLeftOpen,
@@ -13,6 +14,8 @@ import {
   Zap,
   KeyRound,
   Check,
+  SquarePen,
+  Pin,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Tooltip } from "@/components/ui/tooltip"
@@ -25,6 +28,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { useCustomApiKeys } from "@/lib/custom-keys"
+import { cn } from "@/lib/utils"
 
 export interface ChatHeaderProps {
   onToggleSidebar: () => void
@@ -82,18 +86,22 @@ export function ChatHeader({
   onToggleSidebar,
   isSidebarOpen = true,
   onToggleMobileSidebar,
+  onNewChat,
   selectedModel = "groq",
   setSelectedModel,
+  pinnedCount = 0,
+  pinnedItems = [],
+  onSelectPinnedMessage,
   onOpenSettings,
 }: ChatHeaderProps) {
   const handleToggle = onToggleSidebar || onToggleMobileSidebar || (() => {})
   const { isOpen: isCanvasOpen, toggleCanvas, artifacts } = useArtifact()
+  const { accentConfig } = useAppearance()
   const { hasChatKey } = useCustomApiKeys()
 
   const currentModelConfig =
     MODELS.find((m) => m.id === selectedModel) ||
-    MODELS.find((m) => selectedModel.toLowerCase().includes(m.id)) ||
-    {
+    MODELS.find((m) => selectedModel.toLowerCase().includes(m.id)) || {
       id: selectedModel,
       name: selectedModel.includes("gemini")
         ? "Google Gemini"
@@ -110,18 +118,18 @@ export function ChatHeader({
   const IconComponent = currentModelConfig.icon
 
   return (
-    <header className="sticky top-0 z-30 flex h-12 w-full items-center justify-between border-b border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#05070B]/80 px-3 backdrop-blur-xl shrink-0 transition-colors">
+    <header className="sticky top-0 z-30 flex h-[52px] w-full items-center justify-between border-b border-slate-200/80 dark:border-white/[0.06] bg-white/80 dark:bg-[#090D14]/80 px-3 sm:px-4 backdrop-blur-xl shrink-0 transition-colors">
       <div className="flex items-center gap-2">
         <Tooltip
-          content={isSidebarOpen ? "Minimize sidebar" : "Maximize sidebar"}
-          side="right"
+          content={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+          side="bottom"
         >
           <Button
             variant="ghost"
             size="icon"
             onClick={handleToggle}
-            className="h-8 w-8 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 rounded-lg cursor-pointer transition-colors"
-            aria-label={isSidebarOpen ? "Minimize sidebar" : "Maximize sidebar"}
+            className="h-8 w-8 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-xl cursor-pointer transition-colors"
+            aria-label={isSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
           >
             {isSidebarOpen ? (
               <PanelLeftClose className="h-4 w-4" />
@@ -131,28 +139,48 @@ export function ChatHeader({
           </Button>
         </Tooltip>
 
+        {/* Quick New Chat button when sidebar is collapsed on desktop */}
+        {!isSidebarOpen && onNewChat && (
+          <Tooltip content="New Chat" side="bottom">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onNewChat}
+              className="hidden md:inline-flex h-8 w-8 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-xl cursor-pointer transition-colors"
+              aria-label="Start new chat"
+            >
+              <SquarePen className="h-4 w-4" />
+            </Button>
+          </Tooltip>
+        )}
+
         {/* Model Selector Dropdown (Per-Session Model Preference) */}
         {setSelectedModel && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex items-center gap-2 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-slate-50/80 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all cursor-pointer shadow-xs"
+                className="flex items-center gap-2 h-8 px-2.5 rounded-xl border border-slate-200/90 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 bg-slate-50/90 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-200 transition-all cursor-pointer shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
               >
-                <IconComponent className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
-                <span className="truncate max-w-[140px] sm:max-w-[200px]">
-                  {currentModelConfig.name} <span className="text-slate-400 dark:text-slate-500 font-normal">({currentModelConfig.modelName})</span>
+                <span className={cn("flex h-5 w-5 items-center justify-center rounded-md", accentConfig.badgeBg)}>
+                  <IconComponent className={cn("h-3 w-3", accentConfig.activeText)} />
+                </span>
+                <span className="truncate max-w-[140px] sm:max-w-[220px]">
+                  {currentModelConfig.name}{" "}
+                  <span className="text-slate-400 dark:text-slate-500 font-normal hidden sm:inline">
+                    · {currentModelConfig.modelName}
+                  </span>
                 </span>
                 {hasChatKey && (
-                  <Badge className="text-[9px] px-1 py-0 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">
+                  <Badge className="text-[9px] px-1.5 py-0 h-4 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">
                     BYOK
                   </Badge>
                 )}
-                <ChevronDown className="h-3 w-3 text-slate-400 dark:text-slate-500 ml-0.5" />
+                <ChevronDown className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="left" className="w-64 p-1.5 z-50">
-              <div className="px-2 py-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <DropdownMenuContent align="left" className="w-72 p-1.5 z-50">
+              <div className="px-2.5 py-1.5 text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Select Model for this Chat
               </div>
 
@@ -163,23 +191,39 @@ export function ChatHeader({
                   <DropdownMenuItem
                     key={item.id}
                     onClick={() => setSelectedModel(item.id)}
-                    className="flex items-start justify-between p-2 rounded-lg cursor-pointer"
+                    className={cn(
+                      "flex items-start justify-between p-2 rounded-xl cursor-pointer transition-colors",
+                      isSelected && accentConfig.activeBg
+                    )}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
-                      <div className="mt-0.5 p-1 rounded-md bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">
+                      <div
+                        className={cn(
+                          "mt-0.5 p-1.5 rounded-lg",
+                          isSelected
+                            ? cn(accentConfig.badgeBg, accentConfig.activeText)
+                            : "bg-slate-100 dark:bg-white/[0.07] text-slate-600 dark:text-slate-300"
+                        )}
+                      >
                         <ItemIcon className="h-3.5 w-3.5" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{item.name}</span>
-                          <span className="text-[10px] text-slate-400 font-mono">({item.modelName})</span>
+                          <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                            {item.name}
+                          </span>
+                          <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">
+                            {item.modelName}
+                          </span>
                         </div>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight line-clamp-1 mt-0.5">
                           {item.description}
                         </p>
                       </div>
                     </div>
-                    {isSelected && <Check className="h-4 w-4 text-emerald-500 shrink-0 ml-2" />}
+                    {isSelected && (
+                      <Check className={cn("h-4 w-4 shrink-0 ml-2 mt-1", accentConfig.activeText)} />
+                    )}
                   </DropdownMenuItem>
                 )
               })}
@@ -188,18 +232,18 @@ export function ChatHeader({
 
               <DropdownMenuItem
                 onClick={() => onOpenSettings?.("keys")}
-                className="flex items-center justify-between p-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
+                className="flex items-center justify-between p-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer"
               >
                 <div className="flex items-center gap-2">
-                  <KeyRound className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
+                  <KeyRound className={cn("h-3.5 w-3.5", accentConfig.activeText)} />
                   <span>Custom API Keys (BYOK)...</span>
                 </div>
                 {hasChatKey ? (
-                  <Badge variant="outline" className="text-[9px] px-1 py-0 text-emerald-500 border-emerald-500/30">
-                    Configured
+                  <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-4 text-emerald-500 border-emerald-500/30">
+                    Active
                   </Badge>
                 ) : (
-                  <span className="text-[10px] text-slate-400">Prebuilt</span>
+                  <span className="text-[10px] text-slate-400">Default</span>
                 )}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -207,31 +251,73 @@ export function ChatHeader({
         )}
       </div>
 
-      {/* Right side: Canvas toggle button */}
-      {artifacts.length > 0 && (
-        <Tooltip content={isCanvasOpen ? "Hide Canvas" : "Open Canvas"} side="left">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggleCanvas}
-            className={`h-8 px-2.5 text-xs font-medium rounded-lg cursor-pointer transition-all flex items-center gap-1.5 ${
-              isCanvasOpen
-                ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
-                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
-            }`}
-          >
-            {isCanvasOpen ? (
-              <PanelRightClose className="h-4 w-4 text-emerald-500" />
-            ) : (
-              <PanelRightOpen className="h-4 w-4" />
-            )}
-            <span className="font-medium">Canvas</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold">
-              {artifacts.length}
-            </span>
-          </Button>
-        </Tooltip>
-      )}
+      {/* Right side: Pinned messages + Canvas toggle */}
+      <div className="flex items-center gap-2">
+        {pinnedCount > 0 && onSelectPinnedMessage && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="flex items-center gap-1.5 h-8 px-2.5 rounded-xl border border-amber-500/25 bg-amber-500/10 hover:bg-amber-500/15 text-xs font-medium text-amber-600 dark:text-amber-300 transition-colors cursor-pointer"
+                aria-label={`${pinnedCount} pinned messages`}
+              >
+                <Pin className="h-3.5 w-3.5 rotate-45 fill-amber-400/30" />
+                <span className="hidden sm:inline">Pinned</span>
+                <span className="font-mono text-[10px] font-bold">{pinnedCount}</span>
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="right" className="w-64 p-1.5 z-50">
+              <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                Pinned Messages
+              </div>
+              {pinnedItems.map((pin: any) => (
+                <DropdownMenuItem
+                  key={pin.id || pin.message_id}
+                  onClick={() => onSelectPinnedMessage(pin.message_id)}
+                  className="flex items-center gap-2 p-2 rounded-lg text-xs cursor-pointer"
+                >
+                  <Pin className="h-3 w-3 text-amber-500 shrink-0 rotate-45" />
+                  <span className="truncate">
+                    {pin.content_preview || pin.title || "Jump to pinned message"}
+                  </span>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+
+        {artifacts.length > 0 && (
+          <Tooltip content={isCanvasOpen ? "Hide Canvas" : "Open Canvas"} side="bottom">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleCanvas}
+              className={cn(
+                "h-8 px-2.5 text-xs font-medium rounded-xl cursor-pointer transition-all flex items-center gap-1.5 border",
+                isCanvasOpen
+                  ? cn(accentConfig.activeBg, accentConfig.activeText, accentConfig.activeBorder)
+                  : "border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08]"
+              )}
+            >
+              {isCanvasOpen ? (
+                <PanelRightClose className={cn("h-4 w-4", accentConfig.activeText)} />
+              ) : (
+                <PanelRightOpen className="h-4 w-4" />
+              )}
+              <span className="font-medium">Canvas</span>
+              <span
+                className={cn(
+                  "px-1.5 py-0 rounded-full text-[10px] font-mono font-bold",
+                  accentConfig.badgeBg,
+                  accentConfig.badgeText
+                )}
+              >
+                {artifacts.length}
+              </span>
+            </Button>
+          </Tooltip>
+        )}
+      </div>
     </header>
   )
 }

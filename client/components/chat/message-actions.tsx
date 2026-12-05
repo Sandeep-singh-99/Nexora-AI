@@ -27,9 +27,10 @@ export function MessageActions({ content, onRegenerate, isPinned, onTogglePin }:
   }
 
   return (
-    <div className="flex items-center gap-1 mt-2 opacity-80 hover:opacity-100 transition-opacity">
+    <div className="flex items-center gap-1 mt-2 opacity-75 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
       <Tooltip content={copied ? "Copied!" : "Copy response"}>
         <button
+          type="button"
           onClick={handleCopy}
           className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors cursor-pointer"
           aria-label="Copy message"

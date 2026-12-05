@@ -196,15 +196,15 @@ export function ChatInput({
     <div className="relative w-full max-w-4xl mx-auto">
       {/* Scoped Active Document Focus Banner */}
       {activeDocument && (
-        <div className="mb-2 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-950/40 text-xs shadow-lg backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
+        <div className="mb-2 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-50/95 dark:bg-emerald-950/40 text-xs shadow-sm backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 shrink-0">
+            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">
               <FileText className="h-3 w-3" />
             </span>
-            <span className="text-white font-medium truncate max-w-[200px] sm:max-w-xs">
+            <span className="text-emerald-950 dark:text-white font-medium truncate max-w-[200px] sm:max-w-xs">
               {activeDocument.filename}
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-300 bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 dark:bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/25">
               <CheckCircle2 className="h-2.5 w-2.5" /> Chat Scoped
             </span>
           </div>
@@ -212,7 +212,7 @@ export function ChatInput({
             <button
               type="button"
               onClick={onClearActiveDocument}
-              className="flex items-center gap-1 text-[11px] text-slate-400 hover:text-white px-2 py-0.5 rounded hover:bg-white/10 transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-[11px] text-emerald-700/80 dark:text-slate-400 hover:text-emerald-950 dark:hover:text-white px-2 py-0.5 rounded-lg hover:bg-emerald-500/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
               title="Exit document focus"
             >
               <X className="h-3.5 w-3.5" />
@@ -225,25 +225,25 @@ export function ChatInput({
       {/* Suggestion Chips when Scoped Document is Active */}
       {activeDocument && !input.trim() && (
         <div className="mb-2 flex items-center gap-1.5 overflow-x-auto py-0.5 text-xs">
-          <span className="text-[11px] text-slate-400 font-mono shrink-0 mr-1">Suggestions:</span>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono shrink-0 mr-1">Suggestions:</span>
           <button
             type="button"
             onClick={() => handleSafeSubmit("Summarize this document")}
-            className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all text-xs shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all text-xs shrink-0 cursor-pointer shadow-2xs"
           >
             📄 Summarize this document
           </button>
           <button
             type="button"
             onClick={() => handleSafeSubmit("What is the context of this PDF?")}
-            className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all text-xs shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all text-xs shrink-0 cursor-pointer shadow-2xs"
           >
             💡 What is the context of this PDF?
           </button>
           <button
             type="button"
             onClick={() => handleSafeSubmit("What are the key points and takeaways?")}
-            className="px-2.5 py-1 rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all text-xs shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-emerald-500/40 hover:bg-emerald-500/10 transition-all text-xs shrink-0 cursor-pointer shadow-2xs"
           >
             🔍 Key points & takeaways
           </button>
@@ -252,24 +252,24 @@ export function ChatInput({
 
       {/* Attached Document Status Chip */}
       {attachedFile && (
-        <div className="mb-2 flex items-center gap-2 max-w-fit px-3 py-1.5 rounded-xl border border-white/10 bg-[#0D131D]/90 text-xs shadow-lg backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
+        <div className="mb-2 flex items-center gap-2 max-w-fit px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#0D131D]/90 text-xs shadow-md backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
           {attachedFile.status === "uploading" && (
             <>
-              <Loader2 className="h-3.5 w-3.5 text-emerald-400 animate-spin" />
-              <span className="text-slate-300 truncate max-w-[200px]">
+              <Loader2 className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400 animate-spin" />
+              <span className="text-slate-700 dark:text-slate-300 truncate max-w-[200px]">
                 {attachedFile.file.name}
               </span>
-              <span className="text-emerald-400 font-mono text-[11px]">Indexing (pgvector)...</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px]">Indexing (pgvector)...</span>
             </>
           )}
 
           {attachedFile.status === "ready" && (
             <>
-              <FileText className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="text-slate-200 font-medium truncate max-w-[220px]">
+              <FileText className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" />
+              <span className="text-slate-800 dark:text-slate-200 font-medium truncate max-w-[220px]">
                 {attachedFile.file.name}
               </span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
                 <CheckCircle2 className="h-2.5 w-2.5" /> Ready for RAG
               </span>
             </>
@@ -277,8 +277,8 @@ export function ChatInput({
 
           {attachedFile.status === "error" && (
             <>
-              <AlertCircle className="h-3.5 w-3.5 text-rose-400 shrink-0" />
-              <span className="text-rose-300 font-medium truncate max-w-[280px]">
+              <AlertCircle className="h-3.5 w-3.5 text-rose-500 dark:text-rose-400 shrink-0" />
+              <span className="text-rose-600 dark:text-rose-300 font-medium truncate max-w-[280px]">
                 {attachedFile.error}
               </span>
             </>
@@ -287,7 +287,7 @@ export function ChatInput({
           <button
             type="button"
             onClick={removeAttachedFile}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors ml-1 cursor-pointer"
+            className="p-1 rounded-md text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors ml-1 cursor-pointer"
             aria-label="Remove attached document"
           >
             <X className="h-3.5 w-3.5" />
@@ -297,16 +297,16 @@ export function ChatInput({
 
       {/* YouTube Video Detection Banner */}
       {isYouTubeInput && !activeDocument && (
-        <div className="mb-2 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-red-500/30 bg-red-950/40 text-xs shadow-lg backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
+        <div className="mb-2 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-red-500/30 bg-red-50/95 dark:bg-red-950/40 text-xs shadow-sm backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-red-500/20 text-red-400 shrink-0">
+            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-red-500/15 dark:bg-red-500/20 text-red-500 dark:text-red-400 shrink-0">
               <Tv className="h-3 w-3" />
             </span>
-            <span className="text-white font-medium truncate">
+            <span className="text-red-950 dark:text-white font-medium truncate">
               YouTube Mode: Transcribes video into RAG & interactive timestamp player
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono text-red-300 bg-red-500/20 px-1.5 py-0.5 rounded border border-red-500/30 shrink-0">
+          <span className="inline-flex items-center gap-1 text-[10px] font-mono text-red-600 dark:text-red-300 bg-red-500/15 dark:bg-red-500/20 px-1.5 py-0.5 rounded border border-red-500/30 shrink-0">
             /youtube
           </span>
         </div>
@@ -348,10 +348,7 @@ export function ChatInput({
           e.preventDefault()
           handleSafeSubmit()
         }}
-        className={cn(
-          "relative rounded-2xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-[#0D131D]/90 p-3 shadow-xl dark:shadow-2xl backdrop-blur-2xl transition-all focus-within:ring-1",
-          `focus-within:${accentConfig.ring}`
-        )}
+        className="relative rounded-2xl border border-slate-200/90 dark:border-white/[0.1] bg-white/95 dark:bg-[#0D131D]/95 p-3 shadow-lg dark:shadow-2xl backdrop-blur-2xl transition-all focus-within:border-[var(--accent-border)] focus-within:ring-2 focus-within:ring-[var(--accent-tint)]"
       >
         {/* Hidden File Input for PDF/DOCX */}
         <input
@@ -441,6 +438,7 @@ export function ChatInput({
             <Tooltip content="Voice Input (UI Mock)">
               <button
                 type="button"
+                aria-label="Voice input"
                 className="p-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
               >
                 <Mic className="h-4 w-4" />
